@@ -22,7 +22,7 @@ Enjoy an interactive desktop experience with customizable characters, animations
 
 Get the latest version of Desktop Companion from GitHub Releases.
 
-** [⬇ Download Desktop Companion for Windows](../../releases/latest)**
+**[⬇ Download Desktop Companion for Windows](../../releases/latest)**
 
 ### Installation
 
