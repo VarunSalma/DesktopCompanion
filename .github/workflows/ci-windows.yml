@@ -1,0 +1,46 @@
+name: Windows CI
+
+on:
+  push:
+    branches: ["main", "develop"]
+  pull_request:
+    branches: ["main", "develop"]
+  workflow_dispatch:
+
+jobs:
+  build-test-publish:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore solution
+        run: dotnet restore DesktopCompanion/DesktopCompanion.sln
+
+      - name: Build solution (Release x64)
+        run: dotnet build DesktopCompanion/DesktopCompanion.sln -c Release -p:Platform=x64 --no-restore
+
+      - name: Run unit tests
+        run: dotnet test DesktopCompanion/tests/DesktopCompanion.Core.Tests/DesktopCompanion.Core.Tests.csproj -c Release --no-build --logger "trx;LogFileName=test-results.trx"
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: DesktopCompanion/tests/DesktopCompanion.Core.Tests/TestResults/*.trx
+
+      - name: Publish WPF app (win-x64)
+        run: dotnet publish DesktopCompanion/src/DesktopCompanion.App/DesktopCompanion.App.csproj -p:PublishProfile=win-x64 --no-restore
+
+      - name: Upload published app artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DesktopCompanion-win-x64
+          path: DesktopCompanion/src/DesktopCompanion.App/bin/Release/net10.0-windows/win-x64/publish/

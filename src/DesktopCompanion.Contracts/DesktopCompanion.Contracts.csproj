@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>DesktopCompanion.Contracts</RootNamespace>
+    <AssemblyName>DesktopCompanion.Contracts</AssemblyName>
+  </PropertyGroup>
+</Project>

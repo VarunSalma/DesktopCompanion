@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<UseWPF>true</UseWPF>
+		<UseWindowsForms>true</UseWindowsForms>
+		<RootNamespace>DesktopCompanion.App</RootNamespace>
+		<AssemblyName>DesktopCompanion.App</AssemblyName>
+
+		<AssemblyTitle>Desktop Companion</AssemblyTitle>
+		<Description>An animated companion for your Windows desktop, with selectable characters and reminders.</Description>
+		<Product>Desktop Companion</Product>
+		<Authors>Varun Kumar</Authors>
+		<Version>1.5.0</Version>
+		<Copyright>Copyright © 2026 Varun Kumar</Copyright>
+
+		<ApplicationIcon>Assets\Desktop Companion Mascot Badge.ico</ApplicationIcon>
+
+	</PropertyGroup>
+	<ItemGroup>
+		<None Remove="Assets\Desktop Companion Mascot Badge.ico" />
+		<None Remove="Assets\Desktop Companion Mascot Badge.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Using Remove="System.Windows.Forms" />
+		<Using Remove="System.Drawing" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\DesktopCompanion.Contracts\DesktopCompanion.Contracts.csproj" />
+		<ProjectReference Include="..\DesktopCompanion.Core\DesktopCompanion.Core.csproj" />
+		<ProjectReference Include="..\DesktopCompanion.Infrastructure\DesktopCompanion.Infrastructure.csproj" />
+		<ProjectReference Include="..\DesktopCompanion.Live2D\DesktopCompanion.Live2D.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.Hosting" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Characters\" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Resource Include="Assets\Desktop Companion Mascot Badge.ico" />
+		<Resource Include="Assets\Desktop Companion Mascot Badge.png" />
+	</ItemGroup>
+</Project>
